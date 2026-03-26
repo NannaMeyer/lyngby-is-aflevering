@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lyngby Is</title>
+    <link rel="stylesheet" href="lyngby-is.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header>
+      <img src="logo.png" alt="Lyngby Is" class="logo" />
+      <h1 class="overskrift">VELKOMMEN TIL <br />LYNGBY IS</h1>
+
+      <div class="cart">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span id="cart-count">0</span>
+      </div>
+    </header>
+
+    <main>
+      <img src="isforside.jpg" alt="Is" class="isforside" />
+      <button class="vis-sortiment">VIS SORTIMENT</button>
+    </main>
+
+    <div class="fold-ud-effekt" id="foldUd">
+      <div class="icecream-grid">
+        <!-- række 1 -->
+        <div class="icecream-card" data-price="20">
+          <img src="chokolade.jpg" alt="Chokolade" />
+          <h3>CHOKOLADE</h3>
+          <button class="bestil">BESTIL</button>
+        </div>
+
+        <div class="icecream-card" data-price="15">
+          <img src="vanilje.jpg" alt="Vanilje" />
+          <h3>VANILJE</h3>
+          <button class="bestil">BESTIL</button>
+        </div>
+
+        <div class="icecream-card" data-price="20">
+          <img src="jordbaer.jpg" alt="Jordbær" />
+          <h3>JORDBÆR</h3>
+          <button class="bestil">BESTIL</button>
+        </div>
+
+        <!-- række 2 -->
+        <div class="icecream-card" data-price="15">
+          <img src="mango.jpg" alt="Mango" />
+          <h3>MANGO SORBET</h3>
+          <button class="bestil">BESTIL</button>
+        </div>
+
+        <div class="icecream-card" data-price="25">
+          <img src="mint.jpg" alt="Mint" />
+          <h3>MINT</h3>
+          <button class="bestil">BESTIL</button>
+        </div>
+
+        <div class="icecream-card" data-price="25">
+          <img src="nougat.jpg" alt="Nougat" />
+          <h3>NOUGAT</h3>
+          <button class="bestil">BESTIL</button>
+        </div>
+
+        <!-- række 3 -->
+        <div class="empty"></div>
+
+        <div class="icecream-card special" id="ugensIs" data-price="30">
+          <!-- forrest -->
+          <div class="front">
+            <p>TRYK OG SE<br />UGENS IS</p>
+          </div>
+
+          <!-- bagerst -->
+          <div class="back">
+            <img src="tiramisu.jpg" alt="Tiramisu" />
+            <h3>TIRAMISU</h3>
+            <button class="bestil">BESTIL</button>
+          </div>
+        </div>
+
+        <div class="empty"></div>
+      </div>
+    </div>
+    <footer>
+      <p class="åbningstider">
+        Mandag-Torsdag: 11:00-21:00 <br />
+        Fredag-Søndag: 11:00-22:00
+      </p>
+      <!-- her kan man se om butikken har åbent eller lukket -->
+       </p>
+  <p id="status" class="status"></p> 
+    </footer>
+
+    <script>
+      // Peger på elementet ugnesIs
+      const ugensIs = document.getElementById("ugensIs");
+
+      //De taler sammen når man klikker på elementet
+      ugensIs.addEventListener("click", () => {
+
+        // Tilføjer/fjerner klassen "active"
+        ugensIs.classList.toggle("active");
+      });
+
+      // vis og skjul sortiment knap som folder varerne ud
+      // peger på knappen og gridet som skal foldes ud og lukkes
+      const button = document.querySelector(".vis-sortiment");
+      const grid = document.getElementById("foldUd");
+
+      // Taler sammen når man trykker på knappen
+      button.addEventListener("click", () => {
+        
+        // Åbner/lukker sortimentet
+        grid.classList.toggle("open");
+
+        // Tjekker om grid har klassen "open"
+        if (grid.classList.contains("open")) {
+          // Hvis den er åben ændrer den teksten til luk
+          button.textContent = "LUK SORTIMENT";
+        } else {
+          // Hvis den er lukket ændrer den teksten tilbage til vis
+          button.textContent = "VIS SORTIMENT";
+        }
+      });
+
+      
+     // Variabel som tæller op ved kurven, pr. tryk på bestil-knapperne
+     let cartCount = 0;
+
+     // Peger på elementet, der viser antallet på siden ved kurven
+     const cartCountElement = document.getElementById("cart-count");
+
+     // peger på alle bestil-knapper
+     buttons = document.querySelectorAll(".bestil");
+
+     // så knapperne virker
+     buttons.forEach((btn) => {
+     btn.addEventListener("click", () => {
+    
+     // Opdaterer variablen hver gang man trykker på en bestil-knap
+     cartCount++;
+
+     // Gør så man kan se den tæller op på siden
+     cartCountElement.textContent = cartCount;
+
+     // kommer frem i undersøg så man kan følge med i koden og se om den virker
+     console.log("Antal varer i kurven:", cartCount);
+  });
+});
+
+
+// Peger på elementet hvor status skal vises
+const status = document.getElementById("status");
+
+// Den henter nuværende dato og tid
+const nu = new Date();
+// Henter time
+const time = nu.getHours();
+// Henter ugedag
+const dag = nu.getDay(); 
+
+// Tjekker åbningstider med if/else
+  // Mandag–torsdag kl. 11-21
+if ((dag >= 1 && dag <= 4 && time >= 11 && time < 21) || 
+  // Fredag–søndag kl. 11-22
+    ((dag === 0 || dag === 5 || dag === 6) && time >= 11 && time < 22)) {
+status.textContent = "Lige nu: ÅBENT";
+  
+} else {
+  status.textContent = "Lige nu: LUKKET"; 
+}
+    </script>
+  </body>
+</html>
